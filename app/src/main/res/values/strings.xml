@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TaskOrganizerAndroid</string>
+
+    <string-array name="task_categories">
+        <item>Study</item>
+        <item>Programming</item>
+        <item>Project</item>
+        <item>Personal</item>
+        <item>Other</item>
+    </string-array>
+
+</resources>
