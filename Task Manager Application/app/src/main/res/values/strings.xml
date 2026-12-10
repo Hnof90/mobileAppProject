@@ -1,0 +1,56 @@
+<resources>
+    <string name="app_name">My Application</string>
+
+    <!-- Task Details screen texts -->
+    <string name="details_description">Description</string>    <!-- Description card label -->
+    <string name="details_priority">Priority</string>          <!-- Priority row label -->
+    <string name="details_reminder">Reminder</string>          <!-- Reminder row label -->
+    <string name="details_edit">Edit Task</string>             <!-- Edit button -->
+    <string name="details_complete">Complete Task</string>     <!-- Complete button -->
+    <string name="details_delete">Delete Task</string>         <!-- Option in the 3-dots menu -->
+    <string name="details_back">Back</string>                  <!-- Back arrow (for accessibility) -->
+
+    <string name="details_completed_msg">Task completed</string>            <!-- Toast after completing -->
+    <string name="details_delete_confirm">Delete this task?</string>        <!-- Delete dialog question -->
+    <string name="details_cancel">Cancel</string>                           <!-- Dialog cancel button -->
+    <string name="details_edit_soon">Edit screen coming soon</string>       <!-- Temporary edit message -->
+
+    <!-- New Task screen texts -->
+    <string name="new_title">New Task</string>                              <!-- Toolbar title -->
+    <string name="new_back">Back</string>                                   <!-- Back arrow (for accessibility) -->
+    <string name="new_required">*</string>                                  <!-- Red star for required fields -->
+    <string name="new_label_title">Task Title</string>                      <!-- Title label -->
+    <string name="new_hint_title">Enter task title</string>                 <!-- Title hint -->
+    <string name="new_label_description">Description</string>               <!-- Description label -->
+    <string name="new_hint_description">Add a short description...</string> <!-- Description hint -->
+    <string name="new_label_date">Date</string>                             <!-- Date label -->
+    <string name="new_select_date">Select Date</string>                     <!-- Date button text -->
+    <string name="new_label_time">Time</string>                             <!-- Time label -->
+    <string name="new_select_time">Select Time</string>                     <!-- Time button text -->
+    <string name="new_label_category">Category</string>                     <!-- Category label -->
+    <string name="new_label_priority">Priority</string>                     <!-- Priority label -->
+    <string name="new_priority_normal">Normal</string>                      <!-- Priority option 1 -->
+    <string name="new_priority_important">Important</string>                <!-- Priority option 2 -->
+    <string name="new_priority_urgent">Urgent</string>                      <!-- Priority option 3 -->
+    <string name="new_save">Save Task</string>                              <!-- Save button -->
+
+    <!-- New Task screen messages (used in MainActivity2.java) -->
+    <string name="new_error_title">Task title is required</string>          <!-- Empty title error -->
+    <string name="new_error_date">Please select a date</string>             <!-- No date error -->
+    <string name="new_error_time">Please select a time</string>             <!-- No time error -->
+    <string name="new_error_priority">Please select a priority</string>     <!-- No priority error -->
+    <string name="new_saved">Task added successfully!</string>              <!-- Save success -->
+    <string name="new_save_failed">Failed to save task</string>             <!-- Save failure -->
+
+    <!-- Category options for the New Task spinner -->
+    <string-array name="task_categories">
+        <item>Study</item>
+        <item>Programming</item>
+        <item>Project</item>
+    </string-array>
+
+    <!-- Home screen messages -->
+    <string name="home_no_tasks_day">No tasks for this day</string>           <!-- Day has no tasks -->
+    <string name="home_no_tasks_category">No tasks in this category</string>  <!-- Filter shows nothing -->
+
+</resources>

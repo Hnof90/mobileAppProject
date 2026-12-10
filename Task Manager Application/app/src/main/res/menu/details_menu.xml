@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Options shown when tapping the 3 dots -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_delete"
+        android:title="@string/details_delete"
+        app:showAsAction="never"/>  <!-- "never" = hide inside the 3-dots menu -->
+</menu>

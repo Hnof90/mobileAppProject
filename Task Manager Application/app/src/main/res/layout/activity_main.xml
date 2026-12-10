@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    Root container of the Home screen
+    - orientation vertical: content on top, "+" bar at the bottom
+    - layoutDirection ltr: English layout (left to right)
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF"
+    android:padding="16dp"
+    android:layoutDirection="ltr">
+
+    <!--
+        Scrollable area for the screen content
+        - height 0dp + weight 1: takes all space above the "+" bar
+    -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <!-- Content container inside the scroll -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Greeting text -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Good morning, Hnof"
+                android:textColor="#30205F"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:paddingBottom="16dp" />
+
+            <!-- Screen heading -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="My Tasks Today"
+                android:textColor="#30205F"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:paddingBottom="16dp" />
+
+            <!--
+                Date buttons row (Mon 7 to Fri 11)
+                - each button: width 0dp + weight 1 = equal widths
+                - &#10; = new line inside the button text
+                - button8 (Dec 8) starts selected (darker background, bold)
+            -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp">
+
+                <Button
+                    android:id="@+id/button7"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_weight="1"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="2dp"
+                    android:text="Mon&#10;7&#10;December"
+                    android:textAllCaps="false"
+                    android:textColor="#30205F"
+                    android:textSize="10sp"
+                    android:backgroundTint="#F5F1FA" />
+
+                <Button
+                    android:id="@+id/button8"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_weight="1"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="2dp"
+                    android:text="Tue&#10;8&#10;December"
+                    android:textAllCaps="false"
+                    android:textColor="#49347F"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:backgroundTint="#E8DDFB" />
+
+                <Button
+                    android:id="@+id/button9"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_weight="1"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="2dp"
+                    android:text="Wed&#10;9&#10;December"
+                    android:textAllCaps="false"
+                    android:textColor="#30205F"
+                    android:textSize="10sp"
+                    android:backgroundTint="#F5F1FA" />
+
+                <Button
+                    android:id="@+id/button10"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_weight="1"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="2dp"
+                    android:text="Thu&#10;10&#10;December"
+                    android:textAllCaps="false"
+                    android:textColor="#30205F"
+                    android:textSize="10sp"
+                    android:backgroundTint="#F5F1FA" />
+
+                <Button
+                    android:id="@+id/button11"
+                    android:layout_width="0dp"
+                    android:layout_height="64dp"
+                    android:layout_weight="1"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="2dp"
+                    android:text="Fri&#10;11&#10;December"
+                    android:textAllCaps="false"
+                    android:textColor="#30205F"
+                    android:textSize="10sp"
+                    android:backgroundTint="#F5F1FA" />
+            </LinearLayout>
+
+            <!--
+                Progress card
+                - progressText is updated from Java ("x of y • z%")
+            -->
+            <LinearLayout
+                android:id="@+id/progressSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#F0E8FF"
+                android:padding="14dp"
+                android:layout_marginBottom="12dp">
+
+                <!-- Progress card title -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Today's Progress"
+                    android:textColor="#30205F"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <!-- Progress value, changed by Java -->
+                <TextView
+                    android:id="@+id/progressText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0 of 0 • 0%"
+                    android:textColor="#30205F"
+                    android:textSize="16sp"
+                    android:paddingTop="6dp" />
+            </LinearLayout>
+
+            <!--
+                Filter buttons row (All / Study / Programming)
+                - "All" starts selected (dark purple)
+            -->
+            <LinearLayout
+                android:id="@+id/filter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="12dp">
+
+                <Button
+                    android:id="@+id/buttonAll"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:text="All"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#49347F" />
+
+                <Button
+                    android:id="@+id/buttonStudy"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:text="Study"
+                    android:textAllCaps="false"
+                    android:textColor="#49347F"
+                    android:backgroundTint="#F0E8FF" />
+
+                <Button
+                    android:id="@+id/buttonProgramming"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:text="Programming"
+                    android:textAllCaps="false"
+                    android:textColor="#49347F"
+                    android:backgroundTint="#F0E8FF" />
+            </LinearLayout>
+
+            <!--
+                Shown when the selected day has no tasks
+                - visibility gone: hidden at start, Java shows it
+            -->
+            <TextView
+                android:id="@+id/emptyMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="No tasks for this day"
+                android:textColor="#49347F"
+                android:textSize="18sp"
+                android:gravity="center"
+                android:padding="24dp"
+                android:visibility="gone" />
+
+            <!--
+                Container for the task cards
+                - empty here: Java fills it with one item_task card per task from the database
+            -->
+            <LinearLayout
+                android:id="@+id/tasksContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bottom bar that holds the "+" button only -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:background="#FFFFFF">
+
+        <!--
+            "+" button: opens the New Task screen (set in Java)
+            - contentDescription: read by screen readers
+        -->
+        <Button
+            android:id="@+id/addTaskButton"
+            android:layout_width="73dp"
+            android:layout_height="70dp"
+            android:layout_gravity="center"
+            android:backgroundTint="#49347F"
+            android:contentDescription="Add task"
+            android:gravity="center"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:padding="0dp"
+            android:text="+"
+            android:textColor="#FFFFFF"
+            android:textSize="32sp" />
+    </FrameLayout>
+
+</LinearLayout>

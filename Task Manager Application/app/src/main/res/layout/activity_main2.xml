@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    Root container of the New Task screen
+    - xmlns:app: allows app: attributes (Material components)
+    - id newTaskRoot: Java adds bottom space above the navigation bar
+    - orientation vertical: toolbar on top, scrollable form below
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/newTaskRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <!--
+        Top purple bar with back arrow and title (same style as Task Details)
+        - id newTaskToolbar: Java sets the back action, and later "Edit Task" title
+        - theme Dark.ActionBar: white title and icons
+        - navigationIcon: back arrow, tinted white
+    -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/newTaskToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
+        android:background="@color/details_primary"
+        android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
+        app:title="@string/new_title"
+        app:titleTextColor="@android:color/white"
+        app:navigationIcon="@drawable/ic_details_back"
+        app:navigationIconTint="@android:color/white"
+        app:navigationContentDescription="@string/new_back"/>
+
+    <!--
+        Scrollable form
+        - height 0dp + weight 1: takes all space below the toolbar
+        - fillViewport: form fills the screen even if it is short
+    -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <!-- Form container; padding 20dp keeps fields away from screen edges -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Label row: "Task Title" + red star (required) -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/new_label_title"
+                    android:textColor="@color/new_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="@string/new_required"
+                    android:textColor="@color/new_required"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!--
+                Task title input
+                - singleLine: title stays on one line
+                - importantForAutofill no: no autofill suggestions for a task title
+            -->
+            <EditText
+                android:id="@+id/taskNameInput"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="@string/new_hint_title"
+                android:singleLine="true"
+                android:padding="12dp"
+                android:textColor="@color/new_text"
+                android:backgroundTint="@color/new_line"
+                android:inputType="textCapSentences"
+                android:importantForAutofill="no" />
+
+            <!-- Description label (optional field, no star) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/new_label_description"
+                android:textColor="@color/new_text"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="8dp" />
+
+            <!--
+                Description input
+                - textMultiLine + gravity top: several lines, text starts at the top
+            -->
+            <EditText
+                android:id="@+id/taskDescriptionInput"
+                android:layout_width="match_parent"
+                android:layout_height="53dp"
+                android:backgroundTint="@color/new_line"
+                android:gravity="top"
+                android:hint="@string/new_hint_description"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine"
+                android:padding="12dp"
+                android:textColor="@color/new_text" />
+
+            <!-- Label row: "Date" + red star (required) -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/new_label_date"
+                    android:textColor="@color/new_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="@string/new_required"
+                    android:textColor="@color/new_required"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!--
+                Date button: opens the date picker (set in Java)
+                - icon: calendar icon before the text (same icon as Task Details)
+                - iconGravity textStart: icon sits right next to the text
+            -->
+            <Button
+                android:id="@+id/dateButton"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="@string/new_select_date"
+                android:textAllCaps="false"
+                android:textColor="@color/new_text"
+                android:backgroundTint="@color/new_field_bg"
+                app:icon="@drawable/ic_details_calendar"
+                app:iconTint="@color/new_text"
+                app:iconGravity="textStart" />
+
+            <!-- Label row: "Time" + red star (required) -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/new_label_time"
+                    android:textColor="@color/new_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="@string/new_required"
+                    android:textColor="@color/new_required"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!--
+                Time button: opens the time picker (set in Java)
+                - icon: clock icon before the text (same icon as Task Details)
+            -->
+            <Button
+                android:id="@+id/timeButton"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="@string/new_select_time"
+                android:textAllCaps="false"
+                android:textColor="@color/new_text"
+                android:backgroundTint="@color/new_field_bg"
+                app:icon="@drawable/ic_details_clock"
+                app:iconTint="@color/new_text"
+                app:iconGravity="textStart" />
+
+            <!-- Category label -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/new_label_category"
+                android:textColor="@color/new_text"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="8dp" />
+
+            <!--
+                Category drop-down
+                - entries: options list "task_categories" from strings.xml
+            -->
+            <Spinner
+                android:id="@+id/categorySpinner"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:backgroundTint="@color/new_line"
+                android:entries="@array/task_categories" />
+
+            <!-- Priority label -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/new_label_priority"
+                android:textColor="@color/new_text"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="10dp" />
+
+            <!--
+                Priority options (only one can be selected)
+                - each option: width 0dp + weight 1 = equal widths
+                - "Important" is selected by default
+            -->
+            <RadioGroup
+                android:id="@+id/priorityGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <RadioButton
+                    android:id="@+id/priorityNormal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/new_priority_normal"
+                    android:textColor="@color/new_text"
+                    android:buttonTint="@color/new_accent" />
+
+                <RadioButton
+                    android:id="@+id/priorityImportant"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/new_priority_important"
+                    android:textColor="@color/new_text"
+                    android:buttonTint="@color/new_accent"
+                    android:checked="true" />
+
+                <RadioButton
+                    android:id="@+id/priorityUrgent"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/new_priority_urgent"
+                    android:textColor="@color/new_text"
+                    android:buttonTint="@color/new_accent" />
+
+            </RadioGroup>
+
+            <!-- Save button: validates and saves the task (set in Java) -->
+            <Button
+                android:id="@+id/saveTaskButton"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="28dp"
+                android:layout_marginBottom="20dp"
+                android:text="@string/new_save"
+                android:textAllCaps="false"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="@color/new_save_bg" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Task Details screen colors -->
+    <color name="details_primary">#2F2A6B</color>        <!-- Toolbar & category chip text -->
+    <color name="details_screen_bg">#FCF8F9</color>      <!-- Screen background -->
+    <color name="details_text_primary">#23204F</color>   <!-- Title & main labels -->
+    <color name="details_text_body">#3A3A3A</color>      <!-- Description, date & time -->
+    <color name="details_chip_bg">#E8DDFB</color>        <!-- Category chip background -->
+    <color name="details_desc_bg">#F0EAF9</color>        <!-- Description card background -->
+    <color name="details_card_stroke">#E7E2EA</color>    <!-- Card borders & divider line -->
+    <color name="details_green">#7ED6A0</color>          <!-- Complete task button -->
+    <color name="details_green_soft">#D7F2E1</color>     <!-- Priority badge background -->
+    <color name="details_green_dark">#1E6B40</color>     <!-- Priority badge text -->
+
+    <!-- New Task screen colors -->
+    <color name="new_required">#D32F2F</color>           <!-- Red star for required fields -->
+    <color name="new_text">#30205F</color>               <!-- Labels and input text -->
+    <color name="new_line">#D8D0E4</color>               <!-- Input underline -->
+    <color name="new_field_bg">#F5F1FA</color>           <!-- Date/time button background -->
+    <color name="new_accent">#49347F</color>             <!-- Radio buttons -->
+    <color name="new_save_bg">#39316F</color>            <!-- Save button background -->
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rounded green background for the priority badge -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <solid android:color="@color/details_green_soft"/>  <!-- Fill color -->
+    <corners android:radius="20dp"/>                    <!-- Rounded corners -->
+</shape>

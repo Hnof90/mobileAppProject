@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Switch track color: green when ON, gray when OFF -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="#4CAF7A" android:state_checked="true"/>  <!-- ON -->
+    <item android:color="#D0CCD4"/>                               <!-- OFF (default) -->
+</selector>

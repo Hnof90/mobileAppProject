@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    One task card (template)
+    - Java creates one copy of this card for each task in the database
+    - same look as the old fixed cards on the Home screen
+    - foreground: ripple effect when the card is tapped
+    - marginBottom 8dp: space between cards
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#FAF8FF"
+    android:padding="10dp"
+    android:layout_marginBottom="8dp"
+    android:foreground="?attr/selectableItemBackground">
+
+    <!--
+        Task title + checkbox to mark it as done
+        - id taskCheck: Java sets the title and checked state
+        - text here is for the preview only
+    -->
+    <CheckBox
+        android:id="@+id/taskCheck"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Task title"
+        android:textColor="#30205F"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:buttonTint="#55C99A" />
+
+    <!--
+        Time and category, e.g. "4:30 PM  •  Study"
+        - id taskInfo: Java sets the text
+        - marginStart 40dp: aligns it under the title text, not under the box
+    -->
+    <TextView
+        android:id="@+id/taskInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="40dp"
+        android:text="4:30 PM  •  Study"
+        android:textColor="#62557E"
+        android:textSize="13sp" />
+
+</LinearLayout>
